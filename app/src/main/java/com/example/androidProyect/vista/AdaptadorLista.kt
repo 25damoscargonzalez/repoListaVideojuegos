@@ -46,7 +46,8 @@ class AdaptadorLista(val contexto: Context) : RecyclerView.Adapter<AdaptadorList
         position: Int
     ) {
         val consola = MainActivity.listaConsolas.buscar(position)
-        holder.itemView.findViewById<TextView>(R.id.tarjeta_nombre).text = consola.nombre
+        holder.itemView.findViewById<TextView>(R.id.tarjeta_nombre)
+            .text = consola.nombre
 
         holder.itemView.findViewById<TextView>(R.id.tarjeta_fecha)
             .text = consola.fechaLanzamiento.toString()
