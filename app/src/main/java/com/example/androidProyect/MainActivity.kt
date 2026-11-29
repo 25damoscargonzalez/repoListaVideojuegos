@@ -33,7 +33,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        findViewById<ImageButton>(R.id.bCalculadora).setOnClickListener {
+        val botonCalculadora = findViewById<ImageButton>(R.id.bCalculadora)
+        botonCalculadora.setOnClickListener {
             val intent = Intent(this, CalculadoraActivity::class.java)
             startActivity(intent)
         }
@@ -66,7 +67,6 @@ class MainActivity : AppCompatActivity() {
         entrada.hint = "Número de consola"
 
         val dialogo = AlertDialog.Builder(this) //AlertDialog tiene una subclase que te construye un dialogo de alerta
-            .setTitle("Elige un consola")
             .setTitle("Introduce un número para elegir la consola")
             .setView(entrada) //Todos los elementos se llaman "View"
             .setNegativeButton("Cancelar", null)
@@ -74,7 +74,7 @@ class MainActivity : AppCompatActivity() {
                 val num = entrada.text.toString().toInt()
 
                 val intent = Intent(this, ConsolaActivity::class.java)
-                intent.putExtra("numero", num)
+                intent.putExtra("numero consola", num)
                 startActivity(intent)
             }
             .show()
