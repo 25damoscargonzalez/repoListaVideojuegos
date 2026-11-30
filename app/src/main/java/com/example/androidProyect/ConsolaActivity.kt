@@ -1,6 +1,7 @@
 package com.example.androidProyect
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.util.Log
 import android.view.Menu
@@ -15,6 +16,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.androidProyect.datos.ListaConsolas
 import com.example.androidProyect.datos.RepositorioSingleton
 
 class ConsolaActivity : AppCompatActivity() {
@@ -23,6 +25,7 @@ class ConsolaActivity : AppCompatActivity() {
     }
 
     var idConsola: Int = -1
+    val lista = RepositorioSingleton.instance.listaConsolas
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,7 +41,6 @@ class ConsolaActivity : AppCompatActivity() {
         val barra = findViewById<Toolbar>(R.id.toolbar_consola)
         setSupportActionBar(barra)
 
-        val lista = RepositorioSingleton.instance.listaConsolas
         val consola = lista.buscar(idConsola)
         findViewById<TextView>(R.id.tarjetaNombre).text = consola.nombre
 
@@ -73,16 +75,31 @@ class ConsolaActivity : AppCompatActivity() {
         return when (idBoton) {
             R.id.boton_menu_editar -> {
                 Log.d("MENU", "Toca editar")
+
                 val intent = Intent(this, EditarActivity::class.java)
                 intent.putExtra(NUMERO_CONS, idConsola) //el personaje que tiene que editar
                 startActivity(intent)
-                true
-            }
-            R.id.boton_menu_añadir -> {
-                Log.d("MENU", "Toca añadir")
 
                 true
             }
+            R.id.boton_menu_eliminar -> {
+                Log.d("MENU", "Toca eliminar")
+
+                val dialogoEliminar = AlertDialog.Builder(this)
+                    .setTitle("¿Estas seguro que quieres eliminar la consola seleccionada?")
+                    .setNegativeButton("No", null)
+                    .setPositiveButton("Si") { dialog, whichButton ->
+                        lista.borrar(idConsola)
+                        finish() //Cuando confirme que quiere borrarlo, se sale de la lista a la pantalla anterior
+                    }
+                    .show()
+
+                dialogoEliminar.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(Color.parseColor("#D04141"))
+                dialogoEliminar.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(Color.parseColor("#D04141"))
+
+                true
+            }
+
             else -> super.onOptionsItemSelected(item)
         }
 

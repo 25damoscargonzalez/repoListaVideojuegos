@@ -45,7 +45,7 @@ class AdaptadorLista(val contexto: Context) : RecyclerView.Adapter<AdaptadorList
         holder: CreadorItems,
         position: Int
     ) {
-        val consola = MainActivity.listaConsolas.buscar(position)
+        val consola = lista.buscar(position)
         holder.itemView.findViewById<TextView>(R.id.tarjeta_nombre)
             .text = consola.nombre
 
@@ -62,7 +62,7 @@ class AdaptadorLista(val contexto: Context) : RecyclerView.Adapter<AdaptadorList
 
     //Le dice cuantos elementos hay en la lista
     override fun getItemCount(): Int {
-        return MainActivity.listaConsolas.longitud()
+        return lista.longitud()
     }
 
     //Representa cada una de las tarjetas
@@ -74,7 +74,7 @@ class AdaptadorLista(val contexto: Context) : RecyclerView.Adapter<AdaptadorList
             layout.setOnClickListener {
                 val position = bindingAdapterPosition //Posicion en la lista en la que estamos
                 val intent = Intent(contexto, ConsolaActivity::class.java) // :: --> Acceder a metadatos ///// .java --> tiene que ser capaz de instanciar la clase
-                intent.putExtra("numero", position)
+                intent.putExtra("numero consola", position)
                 contexto.startActivity(intent)
             }
         }

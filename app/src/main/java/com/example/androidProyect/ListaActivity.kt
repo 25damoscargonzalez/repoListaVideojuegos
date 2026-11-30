@@ -9,6 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.androidProyect.vista.AdaptadorLista
 
+lateinit var adaptador: AdaptadorLista
+
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -21,9 +23,17 @@ class ListaActivity : AppCompatActivity() {
         }
 
         val recycler = findViewById<RecyclerView>(R.id.lista)
-        val adaptador = AdaptadorLista(this)
+        adaptador = AdaptadorLista(this)
         recycler.adapter = adaptador
         val layout = LinearLayoutManager(this)
         recycler.layoutManager = layout
+
     }
+
+    override fun onResume() {
+        super.onResume()
+        adaptador.notifyDataSetChanged()
+    }
+
+
 }
