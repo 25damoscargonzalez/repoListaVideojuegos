@@ -25,22 +25,22 @@ class EditarActivity : AppCompatActivity() {
 
         if (idConsola != null){
             var consola = RepositorioSingleton.instance.listaConsolas.buscar(idConsola)
-            val nom = findViewById<EditText>(R.id.editNombre)
+            val nom = findViewById<EditText>(R.id.txtNombre)
             nom.setText(consola.nombre)
 
-            val alm = findViewById<EditText>(R.id.editAlmacenamiento)
+            val alm = findViewById<EditText>(R.id.txtAlmacenamiento)
             alm.setText(consola.almacenamiento.toString())
 
-            val fecha = findViewById<EditText>(R.id.editFechaLanzamiento)
+            val fecha = findViewById<EditText>(R.id.txtFechaLanzamiento)
             fecha.setText(consola.fechaLanzamiento.toString())
 
-            val emp = findViewById<EditText>(R.id.editEmpresa)
+            val emp = findViewById<EditText>(R.id.txtEmpresa)
             emp.setText(consola.empresa.toString())
 
-            val rating = findViewById<RatingBar>(R.id.editOpinion)
+            val rating = findViewById<RatingBar>(R.id.txtOpinion)
             rating.rating = consola.opinion.toFloat()
 
-            val desc = findViewById<EditText>(R.id.editDescripcion)
+            val desc = findViewById<EditText>(R.id.txtDescripcion)
             desc.setText(consola.descripcion)
 
             findViewById<Button>(R.id.bGuardar).setOnClickListener {

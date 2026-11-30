@@ -4,6 +4,7 @@
     <item
         android:id="@+id/boton_menu_anadir"
         android:icon="@android:drawable/ic_menu_add"
+        android:iconTint="@color/white"
         android:title="Anadir"
         app:showAsAction="always" />
 </menu>

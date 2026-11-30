@@ -12,5 +12,6 @@
         android:id="@+id/boton_menu_eliminar"
         android:icon="@android:drawable/ic_menu_delete"
         android:title="Item"
+        android:visible="true"
         app:showAsAction="always" />
 </menu>
