@@ -8,7 +8,4 @@
         android:icon="@android:drawable/ic_menu_edit"
         android:title="Editar"
         app:showAsAction="always" />
-    <item
-        android:title="Item"
-        app:showAsAction="always" />
 </menu>
