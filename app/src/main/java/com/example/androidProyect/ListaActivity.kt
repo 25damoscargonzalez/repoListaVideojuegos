@@ -1,25 +1,15 @@
 package com.example.androidProyect
 
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
-import android.view.Menu
-import android.view.MenuItem
-import android.widget.ImageView
-import android.widget.RatingBar
-import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.content.res.AppCompatResources
-import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.example.androidProyect.datos.RepositorioSingleton
 import com.example.androidProyect.vista.AdaptadorLista
 
+lateinit var adaptador: AdaptadorLista
 
 class ListaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -33,27 +23,17 @@ class ListaActivity : AppCompatActivity() {
         }
 
         val recycler = findViewById<RecyclerView>(R.id.lista)
-        val adaptador = AdaptadorLista(this)
+        adaptador = AdaptadorLista(this)
         recycler.adapter = adaptador
         val layout = LinearLayoutManager(this)
         recycler.layoutManager = layout
+
     }
 
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.menu_vista_lista, menu)
-        return super.onCreateOptionsMenu(menu)
+    override fun onResume() {
+        super.onResume()
+        adaptador.notifyDataSetChanged()
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val idBoton = item.itemId
-        return when (idBoton) {
-            R.id.boton_menu_anadir -> {
-                Log.d("MENU", "Toca editar")
-                val intent = Intent(this, AnadirActivity::class.java)
-                startActivity(intent)
-                true
-            }
-            else -> super.onOptionsItemSelected(item)
-        }
-    }
+
 }
