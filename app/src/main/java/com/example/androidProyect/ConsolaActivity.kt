@@ -78,11 +78,6 @@ class ConsolaActivity : AppCompatActivity() {
                 startActivity(intent)
                 true
             }
-            R.id.boton_menu_añadir -> {
-                Log.d("MENU", "Toca añadir")
-
-                true
-            }
             else -> super.onOptionsItemSelected(item)
         }
 
